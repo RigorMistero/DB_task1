@@ -273,13 +273,13 @@ int main(int argc, char** argv)
         // 1. Добавление новых клиентов
         std::cout << "1. Adding new clients:" << std::endl;
         int id1 = manager.addClient("John", "Doe", "john.doe@example.com", { "+1234567890", "+0987654321" });
-        std::cout << "✓ Added client John Doe with ID: " << id1 << std::endl;
+        std::cout << "Added client John Doe with ID: " << id1 << std::endl;
 
         int id2 = manager.addClient("Jane", "Smith", "jane.smith@example.com", { "+1122334455" });
-        std::cout << "✓ Added client Jane Smith with ID: " << id2 << std::endl;
+        std::cout << "Added client Jane Smith with ID: " << id2 << std::endl;
 
         int id3 = manager.addClient("Bob", "Johnson", "bob.johnson@example.com");
-        std::cout << "✓ Added client Bob Johnson with ID: " << id3 << std::endl;
+        std::cout << "Added client Bob Johnson with ID: " << id3 << std::endl;
 
         std::cout << std::endl;
 
@@ -293,14 +293,14 @@ int main(int argc, char** argv)
         // 3. Добавление телефона
         std::cout << "3. Adding phone to Bob Johnson:" << std::endl;
         manager.addPhone(id3, "+9988776655");
-        std::cout << "✓ Added phone +9988776655 to Bob Johnson" << std::endl;
+        std::cout << "Added phone +9988776655 to Bob Johnson" << std::endl;
         manager.addPhone(id3, "+1122334455");
-        std::cout << "✓ Added phone +1122334455 to Bob Johnson" << std::endl << std::endl;
+        std::cout << "Added phone +1122334455 to Bob Johnson" << std::endl << std::endl;
 
         // 4. Изменение данных
         std::cout << "4. Updating Jane Smith's data:" << std::endl;
         manager.updateClient(id2, "Jane", "Brown", "jane.brown@example.com");
-        std::cout << "✓ Updated Jane Smith to Jane Brown" << std::endl << std::endl;
+        std::cout << "Updated Jane Smith to Jane Brown" << std::endl << std::endl;
 
         // 5. Поиск
         std::cout << "5. Searching for clients with 'john':" << std::endl;
@@ -325,7 +325,7 @@ int main(int argc, char** argv)
         // 6. Удаление телефона
         std::cout << "8. Deleting phone from John Doe:" << std::endl;
         manager.deletePhone(id1, "+0987654321");
-        std::cout << "✓ Deleted phone +0987654321 from John Doe" << std::endl << std::endl;
+        std::cout << "Deleted phone +0987654321 from John Doe" << std::endl << std::endl;
 
         // 7. Обновленный список
         std::cout << "9. Updated clients after phone deletion:" << std::endl;
@@ -337,7 +337,7 @@ int main(int argc, char** argv)
         // 8. Удаление клиента
         std::cout << "10. Deleting Bob Johnson:" << std::endl;
         manager.deleteClient(id3);
-        std::cout << "✓ Deleted Bob Johnson and all his phones" << std::endl << std::endl;
+        std::cout << "Deleted Bob Johnson and all his phones" << std::endl << std::endl;
 
         // 9. Финальный список
         std::cout << "11. Final client list:" << std::endl;
@@ -358,6 +358,6 @@ int main(int argc, char** argv)
         return 1;
     }
 
-    std::cout << "\n=== Demo completed successfully ===" << std::endl;
+    std::cout << "\n=== Сompleted successfully ===" << std::endl;
     return EXIT_SUCCESS;
 }
