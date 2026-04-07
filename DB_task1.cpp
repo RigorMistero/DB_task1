@@ -268,9 +268,8 @@ int main(int argc, char** argv)
         std::string conninfo = "host=localhost port=5432 dbname=postgres user=postgres password=1234";
         PostgreSQLClientManager manager(conninfo);
 
-        std::cout << "=== Client Management System with PostgreSQL ===" << std::endl << std::endl;
+        std::cout << "=== Client Management System PostgreSQL ===" << std::endl << std::endl;
 
-        // 1. Добавление новых клиентов
         std::cout << "1. Adding new clients:" << std::endl;
         int id1 = manager.addClient("John", "Doe", "john.doe@example.com", { "+1234567890", "+0987654321" });
         std::cout << "Added client John Doe with ID: " << id1 << std::endl;
@@ -283,26 +282,22 @@ int main(int argc, char** argv)
 
         std::cout << std::endl;
 
-        // 2. Вывод всех клиентов
         std::cout << "2. All clients:" << std::endl;
         auto allClients = manager.getAllClients();
         for (const auto& client : allClients) {
             manager.printClient(client);
         }
 
-        // 3. Добавление телефона
         std::cout << "3. Adding phone to Bob Johnson:" << std::endl;
         manager.addPhone(id3, "+9988776655");
         std::cout << "Added phone +9988776655 to Bob Johnson" << std::endl;
         manager.addPhone(id3, "+1122334455");
         std::cout << "Added phone +1122334455 to Bob Johnson" << std::endl << std::endl;
 
-        // 4. Изменение данных
         std::cout << "4. Updating Jane Smith's data:" << std::endl;
         manager.updateClient(id2, "Jane", "Brown", "jane.brown@example.com");
         std::cout << "Updated Jane Smith to Jane Brown" << std::endl << std::endl;
 
-        // 5. Поиск
         std::cout << "5. Searching for clients with 'john':" << std::endl;
         auto searchResults = manager.findClients("john");
         for (const auto& client : searchResults) {
@@ -322,24 +317,20 @@ int main(int argc, char** argv)
         }
         std::cout << std::endl;
 
-        // 6. Удаление телефона
         std::cout << "8. Deleting phone from John Doe:" << std::endl;
         manager.deletePhone(id1, "+0987654321");
         std::cout << "Deleted phone +0987654321 from John Doe" << std::endl << std::endl;
 
-        // 7. Обновленный список
         std::cout << "9. Updated clients after phone deletion:" << std::endl;
         allClients = manager.getAllClients();
         for (const auto& client : allClients) {
             manager.printClient(client);
         }
 
-        // 8. Удаление клиента
         std::cout << "10. Deleting Bob Johnson:" << std::endl;
         manager.deleteClient(id3);
         std::cout << "Deleted Bob Johnson and all his phones" << std::endl << std::endl;
 
-        // 9. Финальный список
         std::cout << "11. Final client list:" << std::endl;
         allClients = manager.getAllClients();
         for (const auto& client : allClients) {
